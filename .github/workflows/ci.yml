@@ -22,7 +22,7 @@ env:
 jobs:
   lint:
     name: fmt + clippy + doc
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_OSS_LINUX || 'ubuntu-24.04' }}
     timeout-minutes: 20
     permissions:
       contents: read
@@ -75,7 +75,7 @@ jobs:
   # Compare version components numerically; lexical ordering breaks at 1.100.
   # The job succeeds without a compiler check only when no MSRV is declared.
   msrv:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_OSS_LINUX || 'ubuntu-24.04' }}
     timeout-minutes: 20
     permissions:
       contents: read
@@ -109,7 +109,7 @@ jobs:
 
   # Advisories, licenses, duplicate/banned crates. Configure in deny.toml.
   deny:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_OSS_LINUX || 'ubuntu-24.04' }}
     timeout-minutes: 10
     permissions:
       contents: read
@@ -127,7 +127,7 @@ jobs:
     # Run the cheap aggregate even when an upstream job was cancelled.
     if: ${{ always() }}
     needs: [lint, test, msrv, deny]
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_OSS_LINUX || 'ubuntu-24.04' }}
     timeout-minutes: 2
     permissions: {}
     steps:
